@@ -7,7 +7,7 @@ import math
 import torch
 import torch.nn.functional as F
 
-import kernels as K
+import fused_kernels as K
 
 assert torch.cuda.is_available(), "needs a GPU"
 dev, dt = "cuda", torch.float16

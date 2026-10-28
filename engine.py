@@ -33,7 +33,7 @@ class Model:
     def __init__(self, hf_model, device="cpu", dtype=torch.float32, max_pos=None, fused=False):
         self.fused = fused
         if fused:
-            import kernels                                           # Triton; needs a C compiler to build its launcher
+            import fused_kernels as kernels                                           # Triton; needs a C compiler to build its launcher
             self.K = kernels
         cfg = hf_model.config
         self.nl, self.nh, self.nkv = cfg.num_hidden_layers, cfg.num_attention_heads, cfg.num_key_value_heads
